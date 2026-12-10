@@ -1,0 +1,13 @@
+{
+  "format": "haki-cards",
+  "formatVersion": 1,
+  "cards": [
+    { "tool": "Alarm Clock ++", "front": "alarm-clock.png", "back": "alarm-clock-back.png" },
+    { "tool": "Crypto Calc ++", "front": "crypto-calc.png" },
+    { "tool": "Quill ++", "front": "quill.png", "back": "quill-back.png" },
+    { "tool": "Scanner Whacker ++", "front": "scanner-whacker.png" },
+    { "tool": "StatCalc ++", "front": "stat-calc.png" },
+    { "tool": "Switch Board ++", "front": "switch-board.png" }
+  ],
+  "extra": "alarm-clock-extra.png"
+}
