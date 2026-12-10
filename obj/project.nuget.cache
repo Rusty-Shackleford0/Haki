@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "6TPiMrARwNk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\JohnP\\Desktop\\Haki Suite 1.2\\Haki.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\JohnP\\.nuget\\packages\\microsoft.web.webview2\\1.0.2651.64\\microsoft.web.webview2.1.0.2651.64.nupkg.sha512"
+  ],
+  "logs": []
+}
