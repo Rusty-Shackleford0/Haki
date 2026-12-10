@@ -1,0 +1,16 @@
+{
+    "format":  "haki-tool",
+    "formatVersion":  1,
+    "name":  "Quill ++",
+    "version":  "2.0.0",
+    "rootFolder":  "C:\\Users\\JohnP\\Desktop\\Quill ++",
+    "programPath":  "shell\\publish\\QuillPlusPlus.exe",
+    "toolFolders":  [
+                        "shell/publish",
+                        "shell/wwwroot"
+                    ],
+    "iconPath":  "shell\\Quill.ico",
+    "fingerprint":  "a3f99b42abe1bd5e8c78b16961e4cec55a2dba59f524bf3c060a111db09cc6e8",
+    "fileCount":  16,
+    "madeAt":  "2026-11-16T18:52:44.2795242-05:00"
+}

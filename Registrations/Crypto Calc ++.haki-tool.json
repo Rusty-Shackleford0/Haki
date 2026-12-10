@@ -1,0 +1,16 @@
+{
+    "format":  "haki-tool",
+    "formatVersion":  1,
+    "name":  "Crypto Calc ++",
+    "version":  "",
+    "rootFolder":  "C:\\Users\\JohnP\\Desktop\\CryptoCalc ++",
+    "programPath":  "shell\\publish\\CryptoCalcPlusPlus.exe",
+    "toolFolders":  [
+                        "shell/publish",
+                        "shell/wwwroot"
+                    ],
+    "iconPath":  "shell\\CryptoCalc.ico",
+    "fingerprint":  "4a3f640373e02ad301129a9e46e309c4e7b49d32e63e40ea853a98abf2995134",
+    "fileCount":  17,
+    "madeAt":  "2026-11-16T18:52:44.1935796-05:00"
+}

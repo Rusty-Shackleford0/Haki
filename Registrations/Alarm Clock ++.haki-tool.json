@@ -1,0 +1,16 @@
+{
+    "format":  "haki-tool",
+    "formatVersion":  1,
+    "name":  "Alarm Clock ++",
+    "version":  "",
+    "rootFolder":  "C:\\Users\\JohnP\\Desktop\\Alarm Clock ++ 1",
+    "programPath":  "shell\\publish\\AlarmClockPlusPlus.exe",
+    "toolFolders":  [
+                        "shell/publish",
+                        "shell/wwwroot"
+                    ],
+    "iconPath":  "shell\\AlarmClock.ico",
+    "fingerprint":  "bc6a3fd893999b47838a529380013e6c27eee6126c0b30ea052ab2ff6c47a8fd",
+    "fileCount":  17,
+    "madeAt":  "2026-11-17T14:07:30.2952224-05:00"
+}

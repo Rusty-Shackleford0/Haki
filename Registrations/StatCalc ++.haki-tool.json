@@ -1,0 +1,16 @@
+{
+    "format":  "haki-tool",
+    "formatVersion":  1,
+    "name":  "StatCalc ++",
+    "version":  "",
+    "rootFolder":  "C:\\Users\\JohnP\\Desktop\\StatCalc ++",
+    "programPath":  "shell\\publish\\StatCalcPlusPlus.exe",
+    "toolFolders":  [
+                        "shell/publish",
+                        "shell/wwwroot"
+                    ],
+    "iconPath":  "shell\\StatCalc.ico",
+    "fingerprint":  "4c8992b93538694bde4e3aaa39a17e4c378f6e657add44266eb169547e7a9ecc",
+    "fileCount":  19,
+    "madeAt":  "2026-11-16T18:52:44.3855831-05:00"
+}
