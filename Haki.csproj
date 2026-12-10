@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Haki</RootNamespace>
+    <AssemblyName>Haki</AssemblyName>
+    <Version>1.2.0</Version>
+    <Product>Haki Suite</Product>
+    <AssemblyTitle>Haki Suite 1.2</AssemblyTitle>
+    <ApplicationIcon>Assets\Haki.ico</ApplicationIcon>
+    <!-- App.xaml lives in Shell, so the default root lookup is switched off and it is named below. -->
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2651.64" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="Shell\App.xaml" />
+    <Page Remove="Shell\App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Haki.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="wwwroot\**\*" />
+    <Content Include="wwwroot\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Remove="Blocklists\**\*" />
+    <Content Include="Blocklists\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="haki-tools.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('haki-tools.json')" />
+    <Content Include="haki-feeds.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('haki-feeds.json')" />
+    <Content Include="haki-links.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('haki-links.json')" />
+  </ItemGroup>
+
+  <!-- 1.2 (D8-01 4.3): the DINKTv cards and art are published beside Haki.exe and ride in Haki's payload. The operator's
+       own videos are never part of Haki: anything under DinkTV\videos is left out, and videos live in Haki Desktop\Dink TV. -->
+  <ItemGroup>
+    <None Remove="DinkTV\**\*" />
+    <Content Include="DinkTV\**\*" Exclude="DinkTV\videos\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

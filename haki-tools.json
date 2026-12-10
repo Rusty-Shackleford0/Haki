@@ -1,0 +1,18 @@
+{
+  "tools": [
+    {
+      "name": "Scanner Whacker ++",
+      "rootFolder": "C:\\Users\\JohnP\\Desktop\\Scanner Whacker ++",
+      "programPath": "shell\\publish\\ScannerWhacker.exe",
+      "toolFolders": ["shell/publish", "shell/wwwroot", "backend"],
+      "fingerprint": "446239c739169cb25a013513fc08f8502a3a4f3a2edac9646e3e8245c0ce6214"
+    },
+    {
+      "name": "Switch Board ++",
+      "rootFolder": "C:\\Users\\JohnP\\Desktop\\SwitchBoard ++",
+      "programPath": "shell\\publish\\SwitchBoard.exe",
+      "toolFolders": ["shell/publish", "shell/wwwroot"],
+      "fingerprint": "9737a56980f04ad7ec36fc8cf95affc24433ac4aa5da5a14f0cce3f7f270d8af"
+    }
+  ]
+}

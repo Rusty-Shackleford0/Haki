@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {"name": "Smithsonian Magazine", "category": "Education", "kind": "Feed", "address": "https://www.smithsonianmag.com/rss/latest_articles/", "hosts": [".smithsonianmag.com"], "imageHosts": [".smithsonianmag.com"]},
+    {"name": "NASA", "category": "Education", "kind": "Feed", "address": "https://www.nasa.gov/feed/", "hosts": [".nasa.gov"], "imageHosts": [".nasa.gov"]},
+    {"name": "Kurzgesagt", "category": "Education", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "TED-Ed", "category": "Education", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsooa4yRKGN_zEE8iknghZA", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "Crash Course", "category": "Education", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCX6b17PVsYBQ0ip5gyeme-Q", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "Ars Technica", "category": "Tech", "kind": "Feed", "address": "https://feeds.arstechnica.com/arstechnica/index", "hosts": [".arstechnica.com"], "imageHosts": [".arstechnica.com", ".arstechnica.net"]},
+    {"name": "The Verge", "category": "Tech", "kind": "Feed", "address": "https://www.theverge.com/rss/index.xml", "hosts": [".theverge.com"], "imageHosts": [".theverge.com", ".vox-cdn.com"]},
+    {"name": "Krebs on Security", "category": "Tech", "kind": "Feed", "address": "https://krebsonsecurity.com/feed/", "hosts": [".krebsonsecurity.com"], "imageHosts": [".krebsonsecurity.com"]},
+    {"name": "Hacker News", "category": "Tech", "kind": "Feed", "address": "https://hnrss.org/frontpage", "hosts": ["hnrss.org"], "imageHosts": []},
+    {"name": "Computerphile", "category": "Tech", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "freeCodeCamp", "category": "Learning", "kind": "Feed", "address": "https://www.freecodecamp.org/news/rss/", "hosts": [".freecodecamp.org"], "imageHosts": [".freecodecamp.org"]},
+    {"name": "MIT News", "category": "Learning", "kind": "Feed", "address": "https://news.mit.edu/rss/feed", "hosts": [".mit.edu"], "imageHosts": [".mit.edu"]},
+    {"name": "3Blue1Brown", "category": "Learning", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "Veritasium", "category": "Learning", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "Numberphile", "category": "Learning", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoxcjq-8xIDTYp3uz647V5A", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "Smarter Every Day", "category": "Learning", "kind": "YouTube", "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6107grRI4m0o2-emgoDnAA", "hosts": [".youtube.com"], "imageHosts": [".ytimg.com"]},
+    {"name": "xkcd", "category": "Humor", "kind": "Feed", "address": "https://xkcd.com/atom.xml", "hosts": [".xkcd.com"], "imageHosts": [".xkcd.com"]},
+    {"name": "SMBC", "category": "Humor", "kind": "Feed", "address": "https://www.smbc-comics.com/comic/rss", "hosts": [".smbc-comics.com"], "imageHosts": [".smbc-comics.com"]},
+    {"name": "The Oatmeal", "category": "Humor", "kind": "Feed", "address": "https://theoatmeal.com/feed/rss", "hosts": [".theoatmeal.com"], "imageHosts": [".theoatmeal.com"]},
+    {"name": "The Onion", "category": "Humor", "kind": "Feed", "address": "https://www.theonion.com/rss", "hosts": [".theonion.com"], "imageHosts": [".theonion.com"]}
+  ]
+}
