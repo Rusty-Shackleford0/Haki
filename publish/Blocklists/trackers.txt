@@ -1,0 +1,85 @@
+# Haki generic list: trackers. Written 2026-11-16. Haki generic list, operator owned.
+# One host per line. A host also blocks every name under it: example.com blocks ads.example.com.
+# Ad networks, analytics and tracking pixels that follow you from site to site.
+
+# Google ads and analytics
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+google-analytics.com
+googletagmanager.com
+googletagservices.com
+adservice.google.com
+
+# Social network pixels and analytics
+connect.facebook.net
+analytics.twitter.com
+ads-twitter.com
+px.ads.linkedin.com
+snap.licdn.com
+analytics.tiktok.com
+tr.snapchat.com
+sc-static.net
+ct.pinterest.com
+
+# Microsoft ads and session recording
+bat.bing.com
+clarity.ms
+
+# Amazon ads
+amazon-adsystem.com
+
+# Session recording and product analytics
+hotjar.com
+mouseflow.com
+crazyegg.com
+fullstory.com
+mixpanel.com
+api.segment.io
+cdn.segment.com
+api.amplitude.com
+cdn.amplitude.com
+
+# Audience measurement and data brokers
+scorecardresearch.com
+quantserve.com
+bluekai.com
+demdex.net
+omtrdc.net
+krxd.net
+rlcdn.com
+agkn.com
+tapad.com
+everesttech.net
+mc.yandex.ru
+chartbeat.net
+
+# Ad exchanges and verification
+criteo.com
+criteo.net
+adnxs.com
+rubiconproject.com
+pubmatic.com
+openx.net
+casalemedia.com
+indexww.com
+adsrvr.org
+adform.net
+smartadserver.com
+media.net
+sharethrough.com
+teads.tv
+33across.com
+lijit.com
+contextweb.com
+moatads.com
+doubleverify.com
+adsafeprotected.com
+
+# Content recommendation widgets
+taboola.com
+outbrain.com
+
+# Share button trackers
+addthis.com
+sharethis.com
