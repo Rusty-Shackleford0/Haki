@@ -1,0 +1,247 @@
+<Window x:Class="Haki.Shell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Haki Suite 1.2"
+        Icon="/Assets/Haki.ico"
+        Width="1280" Height="900"
+        MinWidth="640" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B1120">
+
+    <Window.Resources>
+        <!-- Address bar: the dark theme colours of the Haki pages (UIUX template), so the bar matches them. -->
+        <SolidColorBrush x:Key="BarPaper" Color="#0B1120" />
+        <SolidColorBrush x:Key="BarSheet" Color="#111A2E" />
+        <SolidColorBrush x:Key="BarRule" Color="#25304A" />
+        <SolidColorBrush x:Key="BarInk" Color="#E5EAF5" />
+        <SolidColorBrush x:Key="BarButton" Color="#33467A" />
+        <SolidColorBrush x:Key="BarButtonHover" Color="#3F5592" />
+        <SolidColorBrush x:Key="BarButtonDown" Color="#2A3A66" />
+        <SolidColorBrush x:Key="BarFocus" Color="#9FB4FF" />
+
+        <Style x:Key="BarButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#EEF2FC" />
+            <Setter Property="Background" Value="{StaticResource BarButton}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarButton}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Padding" Value="14,5" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="MinWidth" Value="70" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Pill"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource BarButtonHover}" />
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource BarButtonHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource BarButtonDown}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource BarFocus}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Pill" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BarMenuButtonStyle" TargetType="Button" BasedOn="{StaticResource BarButtonStyle}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarRule}" />
+            <Setter Property="Foreground" Value="{StaticResource BarInk}" />
+        </Style>
+
+        <Style x:Key="BarGoStyle" TargetType="Button" BasedOn="{StaticResource BarButtonStyle}">
+            <Setter Property="Background" Value="#1A7D4A" />
+            <Setter Property="BorderBrush" Value="#1A7D4A" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+        </Style>
+
+        <Style x:Key="BarAddressStyle" TargetType="TextBox">
+            <Setter Property="Foreground" Value="{StaticResource BarInk}" />
+            <Setter Property="Background" Value="{StaticResource BarSheet}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarRule}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="{StaticResource BarInk}" />
+            <Setter Property="SelectionBrush" Value="{StaticResource BarFocus}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Box"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource BarFocus}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- The Haki and Haki Powered drop downs: dark, rounded, opening up from the bottom bar. -->
+        <Style x:Key="BarPopupStyle" TargetType="ContextMenu">
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Placement" Value="Top" />
+            <Setter Property="VerticalOffset" Value="-6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Background="{StaticResource BarSheet}"
+                                BorderBrush="{StaticResource BarRule}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="4"
+                                MinWidth="200">
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BarMenuItemStyle" TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{StaticResource BarInk}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Row" Background="Transparent" CornerRadius="6" Padding="14,7" Margin="1">
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{StaticResource BarButton}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Row" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BarSeparatorStyle" TargetType="Separator">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Separator">
+                        <Border Height="1" Margin="8,4" Background="{StaticResource BarRule}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <wv2:WebView2 x:Name="Pages" DefaultBackgroundColor="#0B1120" />
+            <wv2:WebView2 x:Name="Browse" DefaultBackgroundColor="#FFFFFF" Visibility="Collapsed" />
+        </Grid>
+
+        <!-- The one bar: the Haki, Haki Powered, Memes and DINKTv drop downs always, and while browsing, the address controls. -->
+        <Border Grid.Row="1"
+                Background="{StaticResource BarPaper}"
+                BorderBrush="{StaticResource BarRule}"
+                BorderThickness="0,1,0,0"
+                Padding="10,8,10,8">
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Left" Style="{StaticResource BarMenuButtonStyle}" Content="Haki"
+                        ToolTip="Landing page, browse, Settings, About, Exit" Click="OnHakiMenuClick">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="HakiMenu" Style="{StaticResource BarPopupStyle}">
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_Landing page" Click="OnLandingClick" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_New browse page" Click="OnNewBrowseClick" />
+                        <Separator Style="{StaticResource BarSeparatorStyle}" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_Back" Click="OnBackClick" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_Forward" Click="OnForwardClick" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_Reload" Click="OnReloadClick" />
+                        <Separator Style="{StaticResource BarSeparatorStyle}" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_Settings" Click="OnSettingsClick" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_About" Click="OnAboutClick" />
+                        <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="E_xit" Click="OnExitClick" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button DockPanel.Dock="Left" Style="{StaticResource BarMenuButtonStyle}" Content="Haki Powered"
+                        ToolTip="Launch a Haki Powered tool" Click="OnPoweredMenuClick">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="PoweredMenu" Style="{StaticResource BarPopupStyle}">
+                            <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="_Tool page" Click="OnToolPageClick" />
+                            <Separator Style="{StaticResource BarSeparatorStyle}" />
+                            <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="No tools listed" IsEnabled="False" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+
+                <Button DockPanel.Dock="Left" Style="{StaticResource BarMenuButtonStyle}" Content="Memes"
+                        ToolTip="Open a meme site in the browse view" Click="OnMemesMenuClick">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="MemesMenu" Style="{StaticResource BarPopupStyle}">
+                            <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="No links listed" IsEnabled="False" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+
+                <!-- 1.2 (D8-01 4.1): DINKTv after Memes, the same bar button; its drop down lists the cards in dinktv.json. -->
+                <Button DockPanel.Dock="Left" Style="{StaticResource BarMenuButtonStyle}" Content="DINKTv"
+                        ToolTip="Open a DINKTv card" Click="OnDinkTvMenuClick">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="DinkTvMenu" Style="{StaticResource BarPopupStyle}">
+                            <MenuItem Style="{StaticResource BarMenuItemStyle}" Header="All of DINKTv" Click="OnAllDinkTvClick" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+
+                <DockPanel x:Name="AddressRow" Visibility="Collapsed" LastChildFill="True">
+                    <Border DockPanel.Dock="Left" Width="1" Margin="4,4,10,4" Background="{StaticResource BarRule}" />
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BarButtonStyle}" Content="Back" ToolTip="Back" Click="OnBackClick" />
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BarButtonStyle}" Content="Forward" ToolTip="Forward" Click="OnForwardClick" />
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BarButtonStyle}" Content="Reload" ToolTip="Reload" Click="OnReloadClick" />
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BarGoStyle}" Content="Go" ToolTip="Open the address or search" Click="OnGoClick" />
+                    <TextBox x:Name="AddressBox"
+                             Style="{StaticResource BarAddressStyle}"
+                             KeyDown="OnAddressKeyDown"
+                             AutomationProperties.Name="Address or search" />
+                </DockPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
