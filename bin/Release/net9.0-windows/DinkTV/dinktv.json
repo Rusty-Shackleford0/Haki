@@ -1,0 +1,20 @@
+{
+  "header": "header.png",
+  "altBackground": "memes/dink piece - Pepe D Luffy and Crew - Wano Chat Variant.jpg",
+  "cards": [
+    {
+      "id": "videos",
+      "title": "Videos",
+      "kind": "Videos",
+      "image": "videos-card.png",
+      "caption": ""
+    },
+    {
+      "id": "tbc",
+      "title": "TBC",
+      "kind": "Image",
+      "image": "tbc-card.png",
+      "caption": "Mind Our Mess: More to Be Seen...But Not Yet...Unfortunately"
+    }
+  ]
+}
